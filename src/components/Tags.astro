@@ -1,0 +1,9 @@
+---
+import { href, tagSlug } from '../lib/site';
+
+interface Props {
+  tags: string[];
+}
+---
+
+{Astro.props.tags.map((tag) => <a class="tag" href={href(`/notes/tags/${tagSlug(tag)}/`)}>{tag}</a>)}

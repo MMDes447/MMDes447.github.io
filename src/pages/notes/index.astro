@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteRow from '../../components/NoteRow.astro';
+import Tags from '../../components/Tags.astro';
+import { profile } from '../../profile';
+import { getNotes } from '../../lib/site';
+
+const notes = await getNotes();
+---
+
+<Base title="Notes" description={profile.notesIntro}>
+  <h1>Notes</h1>
+  <p class="soft">{profile.notesIntro}</p>
+  {
+    notes.length === 0 ? (
+      <p class="empty">Nothing published yet.</p>
+    ) : (
+      <ul class="archive">
+        {notes.map((note) => <NoteRow note={note} heading="h2"><Tags tags={note.data.tags} /></NoteRow>)}
+      </ul>
+    )
+  }
+</Base>

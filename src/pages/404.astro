@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/site';
+---
+
+<Base title="Page not found" description="This page does not exist." noindex>
+  <h1>Page not found</h1>
+  <p>This address doesn’t match any page here. It may have moved, or the link may have a typo.</p>
+  <p>Try the <a href={href('/')}>home page</a> or the <a href={href('/notes/')}>notes</a>.</p>
+</Base>

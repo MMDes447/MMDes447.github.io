@@ -1,0 +1,34 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import Base from '../../layouts/Base.astro';
+import Tags from '../../components/Tags.astro';
+import { profile } from '../../profile';
+import { formatDate, getNotes, readingTime } from '../../lib/site';
+
+export const getStaticPaths = (async () =>
+  (await getNotes()).map((note) => ({ params: { slug: note.id }, props: { note } }))) satisfies GetStaticPaths;
+
+const { note } = Astro.props;
+const { title, description, date, tags, draft } = note.data;
+const { Content } = await render(note);
+const subject = encodeURIComponent(`Your note: ${title}`);
+---
+
+<Base title={title} description={description} published={date} noindex={draft}>
+  <article>
+    {draft && <p class="draft-notice"><strong>Draft.</strong> You can see this page only in the local preview.</p>}
+    <h1>{title}</h1>
+    <p class="meta">
+      <span>{profile.name}</span>
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      <span>{readingTime(note.body)}</span>
+      <Tags tags={tags} />
+    </p>
+    <div class="prose">
+      <Content />
+    </div>
+    <p class="note-end">Questions or corrections? <a href={`mailto:${profile.email}?subject=${subject}`}>Email me</a>.</p>
+  </article>
+</Base>

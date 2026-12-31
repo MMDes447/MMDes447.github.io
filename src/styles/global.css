@@ -1,0 +1,524 @@
+:root {
+  color-scheme: dark;
+
+  --page: #191c2e;
+  --shade: #23273d;
+  --ink: #e8e9f3;
+  --soft: #a9aec9;
+  --line: #3a4062;
+  --link: #f0cf7a;
+  --code-word: #9cc4ff;
+  --code-value: #f0cf7a;
+
+  --font: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --size: 1.0625rem;
+  --mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, Consolas, monospace;
+  --astro-code-foreground: var(--ink);
+  --astro-code-background: var(--shade);
+  --astro-code-token-comment: var(--soft);
+  --astro-code-token-keyword: var(--code-word);
+  --astro-code-token-function: var(--code-word);
+  --astro-code-token-constant: var(--code-value);
+  --astro-code-token-string: var(--code-value);
+  --astro-code-token-string-expression: var(--code-value);
+  --astro-code-token-parameter: var(--ink);
+  --astro-code-token-punctuation: var(--ink);
+  --astro-code-token-link: var(--link);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: min(100% - 2.5rem, 38rem);
+  margin: 0 auto;
+  color: var(--ink);
+  font: 400 var(--size)/1.6 var(--font);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+pre {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.3125rem;
+}
+
+h3 {
+  font-size: 1em;
+}
+
+a,
+summary {
+  color: var(--link);
+}
+
+a {
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+.title a,
+.note-row h2 a,
+.note-row h3 a {
+  color: var(--ink);
+}
+
+.title a:hover,
+.note-row h2 a:hover,
+.note-row h3 a:hover {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+strong {
+  font-weight: 600;
+}
+
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.soft,
+.meta {
+  color: var(--soft);
+}
+
+.soft strong,
+.meta strong {
+  color: var(--ink);
+}
+
+.skip {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--ink);
+  color: var(--page);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Frame */
+
+nav,
+body > footer,
+.links,
+.meta,
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+nav {
+  padding-block: 1.75rem 3rem;
+}
+
+nav a {
+  padding-block: 0.4rem;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+body > footer {
+  margin-top: 5rem;
+  padding-bottom: 3rem;
+}
+
+/* About */
+
+.introduction {
+  margin-block: 1.5rem 1rem;
+}
+
+section {
+  margin-top: 3.5rem;
+}
+
+section > h2 {
+  margin-bottom: 1rem;
+}
+
+.dated {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0 1rem;
+}
+
+.dated + .dated {
+  margin-top: 1.5rem;
+}
+
+.dated > h3 {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+section[aria-labelledby='education'] .dated {
+  grid-template-columns: 8rem minmax(0, 1fr);
+}
+
+.title {
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.title + .soft {
+  margin-top: 0.2rem;
+}
+
+.paper {
+  scroll-margin-top: 1rem;
+  line-height: 1.5;
+}
+
+.paper + .paper {
+  margin-top: 1.5rem;
+}
+
+.paper:target .title {
+  text-decoration: underline 2px var(--link);
+  text-underline-offset: 0.25em;
+}
+
+details {
+  min-width: 0;
+}
+
+details[open] {
+  flex-basis: 100%;
+}
+
+summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+pre {
+  overflow-x: auto;
+  font: 400 0.9375rem/1.55 var(--mono);
+}
+
+details pre {
+  margin-block: 0.5rem;
+  padding: 0.9rem 1rem;
+  background: var(--shade);
+}
+
+code {
+  font-family: var(--mono);
+}
+
+button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--shade);
+}
+
+/* Notes */
+
+.archive {
+  margin-top: 2.5rem;
+}
+
+.note-row + .note-row {
+  margin-top: 2rem;
+}
+
+.note-row h2,
+.note-row h3 {
+  font-size: 1.125em;
+}
+
+.note-row + p,
+ul + p {
+  margin-top: 1.5rem;
+}
+
+.empty,
+h1 + p {
+  margin-top: 0.5rem;
+}
+
+.empty {
+  margin-top: 2.5rem;
+}
+
+.draft-notice {
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--shade);
+}
+
+article .prose {
+  margin-top: 2.5rem;
+}
+
+.note-end {
+  margin-top: 3.5rem;
+}
+
+/* Markdown */
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.prose h2 {
+  margin-top: 2.2em;
+}
+
+.prose h3 {
+  margin-top: 1.75em;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.4em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose li::marker {
+  color: var(--soft);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--line);
+  color: var(--soft);
+}
+
+.prose figure {
+  margin-block: 2em;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose figcaption {
+  margin-top: 0.7rem;
+  color: var(--soft);
+  font-size: 0.9375em;
+  line-height: 1.5;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.3em;
+  background: var(--shade);
+  font-size: 0.88em;
+}
+
+.prose hr {
+  margin-block: 2.5em;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.table-scroll,
+.katex-display,
+.prose pre {
+  /* A soft edge appears on the side that still has something to scroll to. */
+  --surface: var(--page);
+  --edge: color-mix(in srgb, var(--ink) 14%, transparent);
+  overflow-x: auto;
+  overflow-y: hidden;
+  background:
+    linear-gradient(to right, var(--surface) 40%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--surface) 40%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, var(--edge), transparent) left / 0.6rem 100% no-repeat scroll,
+    linear-gradient(to left, var(--edge), transparent) right / 0.6rem 100% no-repeat scroll,
+    var(--surface) !important;
+}
+
+.prose pre {
+  --surface: var(--shade);
+  padding: 1rem 1.15rem;
+}
+
+.prose .katex-display {
+  margin-block: 1.25em;
+  padding-block: 0.35em;
+}
+
+.prose .katex {
+  font-size: 1.1em;
+}
+
+.prose table {
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  padding: 0.4rem 1.25rem 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 600;
+}
+
+.prose .footnotes {
+  margin-top: 3em;
+  font-size: 0.9375em;
+}
+
+.prose .footnotes h2 {
+  font-size: 1.125em;
+}
+
+.prose sup {
+  line-height: 0;
+}
+
+.prose sup a {
+  padding-inline: 0.15em;
+}
+
+/* On wide screens the menu sits beside the text */
+
+@media (min-width: 58rem) {
+  body {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 38rem);
+    gap: 0 4rem;
+    width: min(100% - 4rem, 50rem);
+    padding-top: 4.5rem;
+  }
+
+  nav {
+    position: sticky;
+    top: 4.5rem;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  nav a:first-child {
+    padding-top: 0.1rem;
+  }
+
+  body > footer {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 36rem) {
+  .dated,
+  section[aria-labelledby='education'] .dated {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dated > h3 {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Dark ink on white paper */
+@media print {
+  :root {
+    color-scheme: light;
+    --page: #ffffff;
+    --shade: #f4f6fa;
+    --ink: #15181f;
+    --soft: #4b5263;
+    --line: #cfd4de;
+    --link: #15181f;
+    --code-word: #15181f;
+    --code-value: #15181f;
+  }
+
+  nav,
+  body > footer,
+  .skip,
+  button {
+    display: none;
+  }
+}
