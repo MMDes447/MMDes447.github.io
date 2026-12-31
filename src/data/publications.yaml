@@ -1,12 +1,12 @@
 # All papers on the site come from this file.
-# Newest first: papers appear in this order within each year.
+# They are sorted by date, so their order in this file does not matter.
 #
 # id        short unique name, never shown
 # title     exactly as published
 # authors   full names in published order (your name is emphasized automatically)
 # venue     journal or conference
 # details   volume, article number, or pages (optional)
-# year      a number
+# date      publication date, year-month-day (visitors see the month and year)
 # doi       only the DOI itself, for example 10.3390/en18195313 (optional)
 # url       publisher page, used only when there is no DOI (optional)
 # bibtex    paste the publisher's entry; the button stays hidden without it (optional)
@@ -16,7 +16,7 @@
   authors: [Johannes Hammerer, Sascha Hammes, Mohammad Esmaeili, Philipp Zech]
   venue: BuildSim Nordic 2026, E3S Web of Conferences
   details: "757, 07002"
-  year: 2026
+  date: 2026-11-20
   doi: 10.1051/e3sconf/202675707002
   bibtex: |
     @article{hammerer2026experimental,
@@ -34,7 +34,7 @@
   authors: [Mohammad Esmaeili, Sascha Hammes, Samuele Tosatto, Johannes Weninger, Philipp Zech]
   venue: Energy and AI
   details: "26, 100968"
-  year: 2026
+  date: 2026-11-18
   doi: 10.1016/j.egyai.2026.100968
   bibtex: |
     @article{esmaeili2026survey,
@@ -53,14 +53,14 @@
   authors: [Javad Hosseinzadeh, Mohammad Esmaeili, Sascha Hammes, Thomas Ederer, Gernot Steindl, Philipp Zech]
   venue: IEEE AIMLSystems 2026
   details: pp. 1–9
-  year: 2026
+  date: 2026-10-07
 
 - id: pcbf-lighting-blinds
   title: Safe Reinforcement Learning for Joint Lighting and Blind Control Using Predictive Control Barrier Functions
   authors: [Mohammad Esmaeili, Sascha Hammes, David Geisler-Moroder, Johannes Weninger, Samuele Tosatto, Philipp Zech]
   venue: ACM BuildSys 2026
   details: pp. 164–174
-  year: 2026
+  date: 2026-06-22
   doi: 10.1145/3744256.3812574
   bibtex: |
     @inproceedings{esmaeili2026pcbf,
@@ -78,7 +78,7 @@
   authors: [Mohammad Esmaeili, Sascha Hammes, Samuele Tosatto, David Geisler-Moroder, Philipp Zech]
   venue: Energies
   details: "18(19), 5313"
-  year: 2025
+  date: 2025-10-09
   doi: 10.3390/en18195313
   bibtex: |
     @article{esmaeili2025safe,

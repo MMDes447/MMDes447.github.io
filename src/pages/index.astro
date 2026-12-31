@@ -1,87 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
-import NoteRow from '../components/NoteRow.astro';
-import Paper from '../components/Paper.astro';
-import { Content as Research } from '../content/research.md';
+import StreamItem from '../components/StreamItem.astro';
 import { activeLinks, profile } from '../profile';
-import { getNotes, getPublications, href } from '../lib/site';
+import { getNotes, getPublications } from '../lib/site';
 
-const notes = (await getNotes()).slice(0, 3);
-const papers = await getPublications();
-const years = [...new Set(papers.map(({ data }) => data.year))];
+const notes = await getNotes();
+const items = [...notes, ...(await getPublications())].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <Base>
   <h1>{profile.name}</h1>
-  <p class="soft">{profile.role}, {profile.affiliation}</p>
-  <p class="introduction">{profile.introduction}</p>
+  <p class="introduction">{profile.welcome}</p>
   <p class="links">
-    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    <a href={`mailto:${profile.email}`}>Email</a>
     {activeLinks.map(([label, url]) => <a href={url}>{label}</a>)}
   </p>
 
-  <section aria-labelledby="research">
-    <h2 id="research">Research</h2>
-    <div class="prose"><Research /></div>
-  </section>
-
-  <section aria-labelledby="publications">
-    <h2 id="publications">Publications</h2>
+  <section aria-labelledby="stream">
     {
-      years.map((year) => (
-        <div class="dated">
-          <h3>{year}</h3>
-          <ul>
-            {papers.filter(({ data }) => data.year === year).map((paper) => <Paper paper={paper} />)}
-          </ul>
-        </div>
-      ))
+      notes.length > 0 ? (
+        <h2 id="stream" class="key">
+          <span class="key-notes">Notes</span> <span class="key-papers">Papers</span>
+        </h2>
+      ) : (
+        <h2 id="stream">Papers</h2>
+      )
     }
+    <ul>
+      {items.map((item) => <StreamItem item={item} />)}
+    </ul>
   </section>
-
-  <section aria-labelledby="education">
-    <h2 id="education">Education</h2>
-    {
-      profile.education.map(({ years, degree, institution, note }) => (
-        <div class="dated">
-          <p class="soft">{years}</p>
-          <div>
-            <p class="title">{degree}</p>
-            <p class="soft">{institution}</p>
-            {note && <p class="soft">{note}</p>}
-          </div>
-        </div>
-      ))
-    }
-  </section>
-
-  {
-    notes.length > 0 && (
-      <section aria-labelledby="latest-notes">
-        <h2 id="latest-notes">Latest notes</h2>
-        <ul>
-          {notes.map((note) => <NoteRow note={note} />)}
-        </ul>
-        <p><a href={href('/notes/')}>All notes</a></p>
-      </section>
-    )
-  }
 </Base>
-
-<script>
-  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
-    if (!navigator.clipboard) break;
-    const label = button.textContent;
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      const text = button.parentElement?.querySelector('pre')?.textContent ?? '';
-      try {
-        await navigator.clipboard.writeText(text);
-        button.textContent = 'Copied';
-      } catch {
-        button.textContent = 'Select the text to copy it';
-      }
-      setTimeout(() => (button.textContent = label), 2000);
-    });
-  }
-</script>

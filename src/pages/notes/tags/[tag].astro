@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
-import NoteRow from '../../../components/NoteRow.astro';
+import StreamItem from '../../../components/StreamItem.astro';
 import { getNotes, href, tagSlug, type Note } from '../../../lib/site';
 
 export const getStaticPaths = (async () => {
@@ -24,6 +24,6 @@ const { name, notes } = Astro.props;
   <h1>Notes on {name}</h1>
   <p><a href={href('/notes/')}>All notes</a></p>
   <ul class="archive">
-    {notes.map((note) => <NoteRow note={note} heading="h2" />)}
+    {notes.map((note) => <StreamItem item={note} heading="h2" />)}
   </ul>
 </Base>

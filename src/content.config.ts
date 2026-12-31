@@ -22,19 +22,17 @@ const notes = defineCollection({
 
 const publications = defineCollection({
   loader: file('src/data/publications.yaml', {
-    // Keep the order of the file.
-    parser: (text) => (parse(text) as object[]).map((paper, order) => ({ ...paper, order })) as never,
+    parser: (text) => parse(text),
   }),
   schema: z.object({
     title: z.string(),
     authors: z.array(z.string()).min(1),
     venue: z.string(),
     details: z.string().optional(),
-    year: z.number().int(),
+    date: z.coerce.date(),
     doi: z.string().regex(/^10\.\d{4,}\/\S+$/, 'Write only the DOI, for example 10.3390/en18195313').optional(),
     url: z.url().optional(),
     bibtex: z.string().optional(),
-    order: z.number(),
   }),
 });
 

@@ -1,14 +1,16 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --page: #191c2e;
-  --shade: #23273d;
-  --ink: #e8e9f3;
-  --soft: #a9aec9;
-  --line: #3a4062;
-  --link: #f0cf7a;
-  --code-word: #9cc4ff;
-  --code-value: #f0cf7a;
+  --page: #ffffff;
+  --shade: #f3f6f4;
+  --ink: #141a17;
+  --soft: #56625c;
+  --line: #dde4e0;
+  --link: #0b6b4f;
+  --note: #f2a900;
+  --paper: #0b6b4f;
+  --code-word: #0b6b4f;
+  --code-value: #8a4b00;
 
   --font: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --size: 1.0625rem;
@@ -39,7 +41,7 @@ html {
 }
 
 body {
-  width: min(100% - 2.5rem, 38rem);
+  width: min(100% - 2.5rem, 45rem);
   margin: 0 auto;
   color: var(--ink);
   font: 400 var(--size)/1.6 var(--font);
@@ -98,15 +100,11 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
-.title a,
-.note-row h2 a,
-.note-row h3 a {
+.title a {
   color: var(--ink);
 }
 
-.title a:hover,
-.note-row h2 a:hover,
-.note-row h3 a:hover {
+.title a:hover {
   color: var(--link);
 }
 
@@ -186,10 +184,86 @@ body > footer {
   padding-bottom: 3rem;
 }
 
+/* The stream of notes and papers: a round mark for notes, a square one for papers */
+
+.item {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+}
+
+.item + .item {
+  margin-top: 1.75rem;
+}
+
+.item > time,
+.item p {
+  color: var(--soft);
+}
+
+.item > div {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.item > div::before,
+.key span::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--paper);
+}
+
+.item > div::before {
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+}
+
+.note > div::before,
+.key .key-notes::before {
+  border-radius: 50%;
+  background: var(--note);
+}
+
+.item h2,
+.item h3 {
+  font-size: 1.0625em;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.item h2 a,
+.item h3 a {
+  color: var(--ink);
+  text-decoration-color: transparent;
+}
+
+.item h2 a:hover,
+.item h3 a:hover {
+  color: var(--link);
+  text-decoration-color: currentColor;
+}
+
+.key {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1em;
+  font-weight: 400;
+}
+
+.key span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
 /* About */
 
 .introduction {
-  margin-block: 1.5rem 1rem;
+  max-width: 40rem;
+  margin-block: 1rem;
+  font-size: 1.125em;
 }
 
 section {
@@ -291,20 +365,6 @@ button:hover {
   margin-top: 2.5rem;
 }
 
-.note-row + .note-row {
-  margin-top: 2rem;
-}
-
-.note-row h2,
-.note-row h3 {
-  font-size: 1.125em;
-}
-
-.note-row + p,
-ul + p {
-  margin-top: 1.5rem;
-}
-
 .empty,
 h1 + p {
   margin-top: 0.5rem;
@@ -318,6 +378,11 @@ h1 + p {
   margin-bottom: 1.5rem;
   padding: 0.6rem 0.9rem;
   background: var(--shade);
+}
+
+article,
+.prose {
+  max-width: 40rem;
 }
 
 article .prose {
@@ -463,34 +528,60 @@ article .prose {
   padding-inline: 0.15em;
 }
 
-/* On wide screens the menu sits beside the text */
-
-@media (min-width: 58rem) {
+/* Tablets: wider side margins */
+@media (min-width: 40rem) and (max-width: 64rem) {
   body {
-    display: grid;
-    grid-template-columns: 8rem minmax(0, 38rem);
-    gap: 0 4rem;
-    width: min(100% - 4rem, 50rem);
-    padding-top: 4.5rem;
-  }
-
-  nav {
-    position: sticky;
-    top: 4.5rem;
-    flex-direction: column;
-    padding: 0;
-  }
-
-  nav a:first-child {
-    padding-top: 0.1rem;
-  }
-
-  body > footer {
-    grid-column: 2;
+    width: min(100% - 5rem, 45rem);
   }
 }
 
+/* Touch screens: links and buttons at least 44 pixels tall */
+@media (pointer: coarse) {
+  nav a,
+  .links a,
+  .tools > a,
+  .meta a,
+  body > footer a,
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: '';
+    margin-right: 0.45rem;
+    border-block: 0.35em solid transparent;
+    border-left: 0.55em solid currentColor;
+  }
+
+  details[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  button {
+    min-height: 2.75rem;
+  }
+}
+
+/* Phones */
 @media (max-width: 36rem) {
+  nav {
+    padding-block: 1rem 1.75rem;
+  }
+
+  section {
+    margin-top: 2.75rem;
+  }
+
+  body > footer {
+    margin-top: 3.5rem;
+  }
+
   .dated,
   section[aria-labelledby='education'] .dated {
     grid-template-columns: minmax(0, 1fr);
@@ -499,22 +590,18 @@ article .prose {
   .dated > h3 {
     margin-bottom: 0.5rem;
   }
-}
 
-/* Dark ink on white paper */
-@media print {
-  :root {
-    color-scheme: light;
-    --page: #ffffff;
-    --shade: #f4f6fa;
-    --ink: #15181f;
-    --soft: #4b5263;
-    --line: #cfd4de;
-    --link: #15181f;
-    --code-word: #15181f;
-    --code-value: #15181f;
+  .item {
+    grid-template-columns: minmax(0, 1fr);
   }
 
+  .item > time {
+    padding-left: 1.25rem;
+    font-size: 0.9375em;
+  }
+}
+
+@media print {
   nav,
   body > footer,
   .skip,

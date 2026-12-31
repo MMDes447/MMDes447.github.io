@@ -2,7 +2,7 @@
 
 A static website built with Astro and hosted free on GitHub Pages. It needs no backend, database, or tracking.
 
-It has two sections: **About** (introduction, research, publications, education) and **Notes** (anything you want to write).
+It has three pages: **Home** (notes and papers in one list, newest first), **About** (introduction, research, publications, education) and **Notes** (everything you write).
 
 | To change | Edit |
 | --- | --- |
@@ -63,7 +63,7 @@ If you turned on Pages after pushing, open **Actions → Deploy to GitHub Pages*
    git push
    ```
 
-The archive, tag pages, RSS feed, and sitemap update themselves. The About page shows your three latest notes at the bottom.
+The list on the home page, the Notes page, tag pages, RSS feed, and sitemap update themselves.
 
 ### Drafts are not private
 
@@ -73,12 +73,12 @@ A note with `draft: true` never appears on the website, in the feed, or in the s
 
 `templates/note.md` shows equations, code, figures, footnotes, and references.
 
-- Put images in `src/content/notes/images/`. The text in quotation marks after an image's path becomes its caption. The page is dark, so give plots a solid background. A plot with a transparent background and black text can't be read.
+- Put images in `src/content/notes/images/`. The text in quotation marks after an image's path becomes its caption.
 - Link to a page of this site as `/notes/`, and to another note as `./its-file-name.md`. Both work at any address.
 
 ## Add a paper
 
-Add an entry near the top of `src/data/publications.yaml`. Comments in the file explain each field. Papers are grouped by year, and within a year they follow the order of the file.
+Add an entry to `src/data/publications.yaml`. Comments in the file explain each field. The site sorts papers by their `date`.
 
 If you don't have the DOI or BibTeX yet, leave the line out. The page then shows no link or button for it.
 

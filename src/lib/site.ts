@@ -14,9 +14,10 @@ export async function getNotes(): Promise<Note[]> {
   return notes.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
 }
 
+/** Papers, newest first. */
 export async function getPublications(): Promise<Publication[]> {
   const papers = await getCollection('publications');
-  return papers.sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
+  return papers.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
 export function paperUrl({ data }: Publication): string | undefined {
@@ -24,7 +25,11 @@ export function paperUrl({ data }: Publication): string | undefined {
 }
 
 export function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+}
+
+export function formatMonth(date: Date): string {
+  return date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
 /** Minutes at 200 words a minute. Code and equations count as words. */

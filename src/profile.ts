@@ -7,6 +7,11 @@ export const profile = {
   role: 'PhD researcher in Computer Science',
   affiliation: 'University of Innsbruck, Austria',
 
+  /** Top of the Home page. */
+  welcome:
+    'I’m a PhD researcher at the University of Innsbruck. I study how buildings can use less energy while keeping people comfortable. This is where I keep my papers and write about whatever I’m learning.',
+
+  /** Top of the About page. */
   introduction:
     'I study how buildings can use less energy while keeping people comfortable. I work on reinforcement learning for heating, cooling, lighting, and automated blinds. Two questions guide my research. How can a controller learn from past operating data? And how can it respect comfort and safety limits when it takes action?',
 
