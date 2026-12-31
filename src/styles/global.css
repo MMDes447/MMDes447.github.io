@@ -41,7 +41,7 @@ html {
 }
 
 body {
-  width: min(100% - 2.5rem, 45rem);
+  width: min(100% - 2.5rem, 41rem);
   margin: 0 auto;
   color: var(--ink);
   font: 400 var(--size)/1.6 var(--font);
@@ -261,7 +261,6 @@ body > footer {
 /* About */
 
 .introduction {
-  max-width: 40rem;
   margin-block: 1rem;
   font-size: 1.125em;
 }
@@ -380,17 +379,22 @@ h1 + p {
   background: var(--shade);
 }
 
-article,
-.prose {
-  max-width: 40rem;
-}
-
 article .prose {
   margin-top: 2.5rem;
 }
 
 .note-end {
   margin-top: 3.5rem;
+}
+
+/* Justified running text. Hyphenation keeps the gaps between words small. */
+.introduction,
+.prose > p,
+.prose li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
 }
 
 /* Markdown */
@@ -531,7 +535,7 @@ article .prose {
 /* Tablets: wider side margins */
 @media (min-width: 40rem) and (max-width: 64rem) {
   body {
-    width: min(100% - 5rem, 45rem);
+    width: min(100% - 5rem, 41rem);
   }
 }
 
